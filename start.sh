@@ -30,6 +30,23 @@ UV_VERSION="0.11.28"
 UV_DIR="$INSTALL_DIR/uv"
 UV_EXE="$UV_DIR/uv"
 
+if ! mkdir -p "$INSTALL_DIR"; then
+    echo ""
+    echo "Cannot create $INSTALL_DIR"
+    echo "Check the parent folder permissions and try again."
+    exit 1
+fi
+
+for CHECK_DIR in "$INSTALL_DIR" "$INSTALL_ENV_DIR"; do
+    if [ -e "$CHECK_DIR" ] && [ ! -w "$CHECK_DIR" ]; then
+        echo ""
+        echo "$CHECK_DIR is not writable by the current user."
+        echo "If a previous install was run with sudo, restore ownership with:"
+        echo "  sudo chown -R \"$(id -un)\" \"$INSTALL_DIR\""
+        exit 1
+    fi
+done
+
 # Set temp directories
 export TMP="$INSTALL_DIR"
 export TEMP="$INSTALL_DIR"
@@ -95,6 +112,11 @@ echo "$GPU_CHOICE" > "$SAVED_CHOICE_FILE"
 if [ "$GPU_CHOICE" == "G" ]; then
     SYNC_EXTRA="gpu"
     echo "GPU mode: NVIDIA (CUDA 12.8)"
+    if command -v nvidia-smi >/dev/null 2>&1; then
+        echo "Detected NVIDIA GPU:"
+        nvidia-smi --query-gpu=name,driver_version --format=csv,noheader 2>/dev/null || true
+    fi
+    echo "RTX 50-series / Blackwell GPUs require a recent NVIDIA driver; version 570 or newer is recommended."
 else
     SYNC_EXTRA="cpu"
     echo "GPU mode: CPU"

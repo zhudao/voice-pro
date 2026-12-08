@@ -1,6 +1,6 @@
 [project]
 name = "voice-pro"
-version = "4.0.0"
+version = "4.1.0"
 description = "Voice-Pro: AI-powered dubbing studio (ASR / translation / TTS / voice cloning)"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
@@ -27,7 +27,13 @@ dependencies = [
     "whisper-timestamped==1.15.9",
     # media
     "ffmpeg-python==0.2.0",
-    "yt-dlp>=2025.9.26",
+    # YouTube now needs a JavaScript runtime plus the yt-dlp-ejs solver scripts.
+    # [default] pulls yt-dlp-ejs (pinned per yt-dlp release); `deno` is Deno's
+    # official PyPI redistribution, so no separate runtime install is needed.
+    # YouTube changes often: bump this floor and re-lock regularly, because the
+    # launchers sync with --frozen and never pick up a newer yt-dlp on their own.
+    "yt-dlp[default]>=2026.12.6",
+    "deno>=2.9.8",
     "demucs==4.0.1",
     "pydub==0.25.1",
     "pyworld>=0.3.5",
@@ -36,13 +42,13 @@ dependencies = [
     "librosa>=0.10.2",
     "matplotlib",
     # UI
-    "gradio==6.20.0",
+    "gradio==6.33.0",
     "numpy>=2.1,<2.5",  # numba (openai-whisper/librosa) caps numpy at <2.5
     "numba>=0.60",  # floor prevents the resolver from falling back to ancient sdist-only releases
     "huggingface-hub>=1.2,<2",  # required by gradio 6
     "cached_path",
     # translation / subtitles
-    "edge-tts>=7.2.8",
+    "edge-tts>=7.4.2",
     "python-iso639",
     "deep-translator",
     "pysubs2",

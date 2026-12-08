@@ -62,6 +62,15 @@ set UV_VERSION=0.11.28
 set UV_DIR=%INSTALL_DIR%\uv
 set UV_EXE=%UV_DIR%\uv.exe
 
+if not exist "%INSTALL_DIR%" (
+	mkdir "%INSTALL_DIR%" 2>nul || ( echo. && echo Cannot create "%INSTALL_DIR%". Check folder permissions. && goto end )
+)
+
+call :CheckWritable "%INSTALL_DIR%" || goto end
+if exist "%INSTALL_ENV_DIR%" (
+	call :CheckWritable "%INSTALL_ENV_DIR%" || goto end
+)
+
 :: keep everything project-local (no global uv/python/cache pollution)
 set UV_PYTHON_INSTALL_DIR=%INSTALL_DIR%\python
 set UV_CACHE_DIR=%INSTALL_DIR%\uv-cache
@@ -116,6 +125,7 @@ if not defined GPU_CHOICE (
 )
 if not defined GPU_CHOICE (
 	set GPU_CHOICE=C
+	where nvidia-smi >nul 2>&1 && set GPU_CHOICE=G
 	set "registry_path=HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000"
 	for /f "tokens=2*" %%a in ('reg query "!registry_path!" /v "DriverDesc" 2^>nul ^| findstr /i /c:"DriverDesc"') do (
 		set "value=%%b"
@@ -130,6 +140,11 @@ echo !GPU_CHOICE!>"%SAVED_CHOICE_FILE%"
 if /i "!GPU_CHOICE!"=="G" (
 	set SYNC_EXTRA=gpu
 	echo GPU mode: NVIDIA ^(CUDA 12.8^)
+	where nvidia-smi >nul 2>&1 && (
+		echo Detected NVIDIA GPU:
+		nvidia-smi --query-gpu=name,driver_version --format=csv,noheader 2>nul
+	)
+	echo RTX 50-series / Blackwell GPUs require a recent NVIDIA driver; version 570 or newer is recommended.
 ) else (
 	set SYNC_EXTRA=cpu
 	echo GPU mode: CPU
@@ -159,6 +174,19 @@ for %%M in (%*) do echo * %%~M
 echo *******************************************************************
 echo. && echo.
 exit /b
+
+:CheckWritable
+set "CHECK_DIR=%~1"
+set "WRITE_TEST=%CHECK_DIR%\.write-test-%RANDOM%.tmp"
+> "%WRITE_TEST%" echo writable 2>nul
+if errorlevel 1 (
+	echo.
+	echo "%CHECK_DIR%" is not writable by the current user.
+	echo If a previous install was run as Administrator, restore folder ownership or delete installer_files and run start.bat again.
+	exit /b 1
+)
+del "%WRITE_TEST%" >nul 2>&1
+exit /b 0
 
 :end
 pause
