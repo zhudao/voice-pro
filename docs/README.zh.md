@@ -3,8 +3,8 @@
     description: 强大的AI驱动Web应用程序，用于YouTube视频处理、语音识别、翻译和多语言支持的文本到语音转换
     keywords: AI语音转换, YouTube翻译, 字幕生成, 语音转文本, 文本转语音, 语音克隆, 多语言翻译, ElevenLabs替代品
     author: ABUS
-    version: 4.1.0
-    last-updated: 2026-12-08
+    version: 4.1.1
+    last-updated: 2026-12-09
     product-type: AI多媒体处理软件
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, kokoro, uv
@@ -95,6 +95,18 @@ Voice-Pro是一款革新多媒体内容制作的先进网页应用。它将YouTu
 ## 📰 新闻与历史
 
 <details open>
+<summary>version 4.1.1</summary>
+
+- 🛠️ 修复：`start.bat` 不再因“installer_files is not writable by the current user”这个错误的提示而停止（v4.1.0 引入的问题）。
+- 🌐 在公司网络等受限环境中安装更稳定：减少同时下载数、延长超时并增加重试次数，安装失败时会自动重试最多 3 次。已下载的软件包会保留，因此重新运行 `start.bat` 会接着安装，而不是从头开始。
+- 📦 不再安装 `bitsandbytes`。它只在训练 F5-TTS 时需要，使用 Voice-Pro 并不需要，而且超过 55MB 的下载在公司网络中经常失败。
+- 🌍 在被 Google 封锁的网络（429 / CAPTCHA，例如公司网络）上，免费翻译又能正常使用了：Voice-Pro 现在改用 translate.google.com 网页本身调用的端点，每次请求最多发送 50 行字幕，120 行字幕只需数秒。无需 API 密钥或额外设置；若该端点失败，会自动切换回原来的方式。
+- 🌍 当 Google 封锁您的网络时，免费（Google）翻译不再逐行重试、最长等待近 30 分钟，而会在数十秒内停止并说明处理方式：稍后或换一个网络再试，或在 `.env` 中设置 Azure Translator（免费层：每月 200 万字符）。
+- ⬆️ 更新：`git pull` 后运行 **start.bat** 或 **update.bat**（Mac/Linux 为 `.sh`）。若 v4.1.0 因“not writable”错误而停止，也无需删除 `installer_files`。
+
+</details>
+
+<details>
 <summary>version 4.1</summary>
 
 - 📥 **修复 YouTube 下载**：yt-dlp 更新至 **2026.12.6**，YouTube 现在需要的 JavaScript 运行环境（**Deno** + yt-dlp-ejs）会与其他软件包一起自动安装，无需额外设置。需要登录或年龄验证的视频，将 `cookies.txt`（Netscape 格式）放到 Voice-Pro 文件夹即可下载（现已支持所有操作系统）。
@@ -521,7 +533,6 @@ git clone https://github.com/abus-aikorea/voice-pro.git
 
 
 ## 🚨 通知
-- 由于[WeConnect](https://www.wctokyoseoul.com)开发工作，暂时不会有Voice-Pro更新。
 - 所有Voice-Pro代码已公开。现在完全免费使用。
 - [WeConnect](https://www.wctokyoseoul.com)是一个面向全球文化交流的通信平台。
 

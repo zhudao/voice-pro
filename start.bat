@@ -76,6 +76,12 @@ set UV_PYTHON_INSTALL_DIR=%INSTALL_DIR%\python
 set UV_CACHE_DIR=%INSTALL_DIR%\uv-cache
 set UV_PROJECT_ENVIRONMENT=%INSTALL_ENV_DIR%
 
+:: network resilience for restricted/corporate networks, where large wheels often fail with
+:: "connection reset": fewer parallel downloads, longer timeout, more retries (user-set values win)
+if not defined UV_CONCURRENT_DOWNLOADS set UV_CONCURRENT_DOWNLOADS=4
+if not defined UV_HTTP_TIMEOUT set UV_HTTP_TIMEOUT=300
+if not defined UV_HTTP_RETRIES set UV_HTTP_RETRIES=10
+
 :: environment isolation
 set PYTHONNOUSERSITE=1
 set PYTHONPATH=
@@ -153,7 +159,22 @@ echo To change this, delete "%SAVED_CHOICE_FILE%" or set the GPU_CHOICE environm
 
 
 :: install/update the environment from the committed lockfile (installs Python automatically)
-call "%UV_EXE%" sync --frozen --extra !SYNC_EXTRA! || ( echo. && echo Environment installation failed. && goto end )
+set SYNC_TRY=0
+:sync_retry
+set /a SYNC_TRY+=1
+call "%UV_EXE%" sync --frozen --extra !SYNC_EXTRA! && goto sync_done
+if !SYNC_TRY! lss 3 (
+	echo.
+	echo Download interrupted ^(attempt !SYNC_TRY!/3^). Retrying in 10 seconds; finished downloads are kept in the cache...
+	timeout /t 10 /nobreak >nul
+	goto sync_retry
+)
+echo.
+echo Environment installation failed after 3 attempts.
+echo This is usually a network problem ^(firewall, proxy or unstable connection^).
+echo Run start.bat again to resume: packages already downloaded are not downloaded again.
+goto end
+:sync_done
 
 
 :: check if the environment was actually created
@@ -178,8 +199,10 @@ exit /b
 :CheckWritable
 set "CHECK_DIR=%~1"
 set "WRITE_TEST=%CHECK_DIR%\.write-test-%RANDOM%.tmp"
-> "%WRITE_TEST%" echo writable 2>nul
-if errorlevel 1 (
+:: decide by whether the file exists, NOT by errorlevel: a successful echo/type does not
+:: reset ERRORLEVEL, so a stale 1 (e.g. from the findstr path check above) would falsely fail
+type nul > "%WRITE_TEST%" 2>nul
+if not exist "%WRITE_TEST%" (
 	echo.
 	echo "%CHECK_DIR%" is not writable by the current user.
 	echo If a previous install was run as Administrator, restore folder ownership or delete installer_files and run start.bat again.

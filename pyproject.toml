@@ -1,6 +1,6 @@
 [project]
 name = "voice-pro"
-version = "4.1.0"
+version = "4.1.1"
 description = "Voice-Pro: AI-powered dubbing studio (ASR / translation / TTS / voice cloning)"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
@@ -116,6 +116,10 @@ override-dependencies = [
     # pyopenjtalk (via misaki[ja]) is sdist-only and needs MSVC+CMake to build;
     # we ship pyopenjtalk-plus instead, which provides the same `pyopenjtalk` module
     "pyopenjtalk; sys_platform == 'never'",
+    # bitsandbytes (via f5-tts) is only imported for F5-TTS *training* with the 8-bit
+    # optimizer (f5_tts/model/trainer.py, lazy import); the app only runs inference.
+    # Dropping it saves a 55MB+ wheel that kept failing on restricted/corporate networks.
+    "bitsandbytes; sys_platform == 'never'",
 ]
 
 [tool.uv.sources]

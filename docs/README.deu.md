@@ -3,8 +3,8 @@
     description: Leistungsstarke KI-gestützte Webanwendung für YouTube-Videoverarbeitung, Spracherkennung, Übersetzung und mehrsprachige Text-to-Speech-Funktion
     keywords: KI-Sprachkonvertierung, YouTube-Übersetzung, Untertitelgenerierung, Sprache-zu-Text, Text-zu-Speech, Sprachklonierung, mehrsprachige Übersetzung, ElevenLabs-Alternative
     author: ABUS
-    version: 4.1.0
-    last-updated: 2026-12-08
+    version: 4.1.1
+    last-updated: 2026-12-09
     product-type: KI-Multimedia-Verarbeitungssoftware
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, kokoro, uv
@@ -96,6 +96,18 @@ Als starke Alternative zu **ElevenLabs** bietet Voice-Pro Podcastern, Entwickler
 ## 📰 Neuigkeiten & Verlauf
 
 <details open>
+<summary>version 4.1.1</summary>
+
+- 🛠️ Behoben: `start.bat` bricht nicht mehr mit dem falschen Fehler „installer_files is not writable by the current user“ ab (ein Fehler aus v4.1.0).
+- 🌐 Zuverlässigere Installation in eingeschränkten Netzwerken/Firmennetzen: weniger parallele Downloads, längere Timeouts und mehr Wiederholungen; die Installation wird bei einem Fehler automatisch bis zu 3-mal wiederholt. Bereits heruntergeladene Pakete bleiben erhalten, sodass ein erneuter Start von `start.bat` fortsetzt statt neu zu beginnen.
+- 📦 `bitsandbytes` wird nicht mehr installiert. Es wird nur zum Trainieren von F5-TTS benötigt, nicht für Voice-Pro, und der über 55 MB große Download schlug in Firmennetzen oft fehl.
+- 🌍 Die kostenlose Übersetzung funktioniert wieder in Netzwerken, die Google blockiert (429 / CAPTCHA, z. B. Firmennetzwerke): Voice-Pro nutzt jetzt den Endpunkt, den die Webseite translate.google.com selbst aufruft, und sendet bis zu 50 Untertitelzeilen pro Anfrage, sodass ein 120-zeiliger Untertitel nur wenige Sekunden dauert. Kein API-Schlüssel und keine zusätzliche Einrichtung nötig; schlägt dieser Endpunkt fehl, wechselt Voice-Pro automatisch zur bisherigen Methode.
+- 🌍 Die kostenlose (Google-)Übersetzung bricht jetzt nach wenigen Sekunden ab, wenn Google Ihr Netzwerk blockiert, statt jede Zeile bis zu ~30 Minuten lang erneut zu versuchen, und erklärt das weitere Vorgehen: später oder über ein anderes Netzwerk erneut versuchen oder Azure Translator in `.env` einrichten (kostenlose Stufe: 2 Millionen Zeichen pro Monat).
+- ⬆️ Aktualisierung: `git pull`, dann **start.bat** oder **update.bat** ausführen (`.sh` unter Mac/Linux). Falls v4.1.0 mit dem „not writable“-Fehler abbrach, muss `installer_files` nicht gelöscht werden.
+
+</details>
+
+<details>
 <summary>version 4.1</summary>
 
 - 📥 **YouTube-Downloads repariert**: yt-dlp auf **2026.12.6** aktualisiert; die JavaScript-Laufzeit, die YouTube jetzt verlangt (**Deno** + yt-dlp-ejs), wird automatisch mit den übrigen Paketen installiert – keine zusätzliche Einrichtung nötig. Für Videos mit Anmelde- oder Altersbeschränkung eine `cookies.txt` (Netscape-Format) in den Voice-Pro-Ordner legen (funktioniert jetzt unter allen Betriebssystemen).
@@ -521,7 +533,6 @@ Standardmäßig verwendet Voice-Pro **kostenlose** Dienste: Deep-Translator (der
 
 
 ## 🚨 Hinweis
-- Aufgrund der [WeConnect](https://www.wctokyoseoul.com)-Entwicklungsarbeit wird es vorerst keine Voice-Pro-Updates geben.
 - Der gesamte Voice-Pro-Code wurde als Open Source veröffentlicht. Er kann jetzt vollständig kostenlos verwendet werden.
 - [WeConnect](https://www.wctokyoseoul.com) ist eine Kommunikationsplattform für den globalen Kulturaustausch.
 

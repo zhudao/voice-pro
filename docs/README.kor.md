@@ -3,8 +3,8 @@
     description: 유튜브 비디오 처리, 음성 인식, 번역, 다국어 지원 텍스트 음성 변환을 위한 강력한 AI 기반 웹 애플리케이션
     keywords: AI 음성 변환, 유튜브 번역, 자막 생성, 음성 텍스트 변환, 텍스트 음성 변환, 음성 복제, 다국어 번역, ElevenLabs 대체
     author: ABUS
-    version: 4.1.0
-    last-updated: 2026-12-08
+    version: 4.1.1
+    last-updated: 2026-12-09
     product-type: AI 멀티미디어 처리 소프트웨어
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, kokoro, uv
@@ -98,6 +98,18 @@ Voice-Pro는 멀티미디어 콘텐츠 제작을 혁신하는 최첨단 웹 앱�
 ## 📰 뉴스 및 히스토리
 
 <details open>
+<summary>version 4.1.1</summary>
+
+- 🛠️ 수정: `start.bat`이 "installer_files is not writable by the current user"라는 잘못된 오류로 멈추던 문제를 고쳤습니다 (v4.1.0에서 생긴 버그).
+- 🌐 회사망 등 제한된 네트워크에서 설치가 더 안정적입니다. 동시 다운로드 수를 줄이고 타임아웃과 재시도를 늘렸으며, 설치가 실패하면 최대 3번까지 자동으로 다시 시도합니다. 이미 받은 패키지는 남아 있어 `start.bat`을 다시 실행하면 처음부터가 아니라 이어서 설치합니다.
+- 📦 `bitsandbytes`를 더 이상 설치하지 않습니다. F5-TTS 학습에만 필요하고 Voice-Pro 사용에는 필요 없는 패키지이며, 55MB가 넘는 다운로드가 회사망에서 자주 실패했습니다.
+- 🌍 Google이 차단하던 네트워크(429 / CAPTCHA, 예: 회사 네트워크)에서도 무료 번역이 다시 됩니다. translate.google.com 웹 페이지가 직접 호출하는 엔드포인트를 사용해 요청 한 번에 자막을 최대 50줄씩 보내므로, 120줄 자막도 몇 초면 번역됩니다. API 키나 추가 설정은 필요 없고, 이 엔드포인트가 실패하면 기존 방식으로 자동 전환합니다.
+- 🌍 Google이 네트워크를 차단하면 무료(Google) 번역이 줄마다 재시도하며 최대 30분 가까이 기다리던 문제를 고쳤습니다. 이제 몇십 초 안에 중단하고 해결 방법을 안내합니다: 잠시 후 또는 다른 네트워크에서 다시 시도하거나, `.env`에 Azure Translator를 설정하세요(무료 등급: 월 200만 자).
+- ⬆️ 업데이트: `git pull` 후 **start.bat** 또는 **update.bat**을 실행하세요 (Mac/Linux는 `.sh`). v4.1.0에서 "not writable" 오류로 멈췄다면 `installer_files`를 지울 필요는 없습니다.
+
+</details>
+
+<details>
 <summary>version 4.1</summary>
 
 - 📥 **YouTube 다운로드 정상화**: yt-dlp를 **2026.12.6**으로 업데이트했고, 이제 YouTube가 요구하는 JavaScript 런타임(**Deno** + yt-dlp-ejs)이 다른 패키지와 함께 자동으로 설치됩니다. 따로 설치할 것은 없습니다. 로그인이나 연령 확인이 필요한 영상은 Voice-Pro 폴더에 `cookies.txt`(Netscape 형식)를 넣으면 받을 수 있습니다(이제 모든 OS에서 동작).
@@ -525,7 +537,6 @@ git clone https://github.com/abus-aikorea/voice-pro.git
 
 
 ## 🚨 공지
-- [WeConnect](https://www.wctokyoseoul.com) 개발 작업으로 인해 당분간 Voice-Pro의 업데이트는 없습니다.
 - Voice-Pro의 모든 코드를 공개하였습니다. 완전 무료로 사용가능합니다.
 - [WeConnect](https://www.wctokyoseoul.com)는 글로벌 문화 교류를 위한 커뮤니케이션 플랫폼입니다. 
 
