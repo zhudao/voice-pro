@@ -31,12 +31,16 @@ The `app/` directory is organized in three cooperating layers — when adding a 
 
 ### The tabs are the pipeline
 
-`abus_app_voice.create_ui()` composes: **Dubbing Studio** (`gulliver_tab`, the all-in-one download→transcribe→translate→dub flow), **Whisper subtitles** (`subtitle_tab`), **Translation** (VOD `translate_tab` + Live `live_translate_tab`, Live is Windows-only), and **Speech Generation** (Edge/Azure-TTS, F5-TTS single & multi, CosyVoice, kokoro).
+`abus_app_voice.create_ui()` composes: **Dubbing Studio** (`gulliver_tab`, the all-in-one download→transcribe→translate→dub flow), **Whisper subtitles** (`subtitle_tab`), **Translation** (VOD `translate_tab` + Live `live_translate_tab`, Live is Windows-only), and **Speech Generation** (Edge/Azure-TTS, F5-TTS single & multi, CosyVoice, VoxCPM2, kokoro).
 
 ### Swappable engines
 
 - **ASR:** `GradioGulliver.switch_case()` selects one of `faster-whisper` / `whisper` / `whisper-timestamped` by name, returning the matching `*Inference` class from `abus_asr_*.py`. Unknown names (e.g. `whisperX` persisted in an old `config-user.json5`) fall back to faster-whisper.
 - **Azure vs. free:** `abus_genuine.azure_text_api_working()` (backed by `abus_config` + `.env`) decides at runtime whether translation/TTS use Azure (`AzureTranslator`/`AzureTTS`) or the free path (`DeepTranslator`/`EdgeTTS`). Copy `.env.example` → `.env` to enable Azure.
+
+### TTS line pipeline
+
+Every TTS engine (`abus_tts_edge/azure/f5/cosyvoice/voxcpm/kokoro`) exposes `synthesize_line(...) -> AudioSegment | None` and builds subtitle/text output through `app/abus_tts_segment.py` (`subtitle_to_audio`, `lines_to_audio`, `AudioTimeline`). Lines are decoded (soundfile), trimmed, resampled to 48kHz stereo (soxr) and appended in memory; ffmpeg runs once for the final file. Do not reintroduce per-line ffmpeg/ffprobe calls (`ffmpeg_to_stereo`, `trim_silence_file`, `AudioSegment.from_file` on mp3): process start-up can cost seconds per launch on machines with endpoint security, which made dubbing ~10x slower. `request_tts(line, output_file, ...)` remains for callers that need a file per line (RVC, batch TTS).
 
 ### Configuration
 
@@ -48,7 +52,7 @@ The `app/` directory is organized in three cooperating layers — when adding a 
 
 ### Models & assets
 
-Model weights are **not** in the repo. On startup `start-voice.py` calls `AbusHuggingFace.hf_download_models(...)` (`app/abus_hf.py`), which reads manifests `app/abus_hf_files-*.json` and pulls files from HuggingFace `ABUS-AI/*` repos into `model/`. CosyVoice2-0.5B is ~9GB, so first run is slow. The optional Fun-CosyVoice3-0.5B model (Korean + 8 more languages) is downloaded on first use from the official `FunAudioLLM/Fun-CosyVoice3-0.5B-2512` HF repo (see `app/abus_tts_cosyvoice.py`); the model is selectable in the CosyVoice tab and persisted as `cosy_model`.
+Model weights are **not** in the repo. On startup `start-voice.py` calls `AbusHuggingFace.hf_download_models(...)` (`app/abus_hf.py`), which reads manifests `app/abus_hf_files-*.json` and pulls files from HuggingFace `ABUS-AI/*` repos into `model/`. CosyVoice2-0.5B is ~9GB, so first run is slow. The optional Fun-CosyVoice3-0.5B model (Korean + 8 more languages) is downloaded on first use from the official `FunAudioLLM/Fun-CosyVoice3-0.5B-2512` HF repo (see `app/abus_tts_cosyvoice.py`); the model is selectable in the CosyVoice tab and persisted as `cosy_model`. VoxCPM2 (`app/abus_tts_voxcpm.py`, pip `voxcpm`, Apache-2.0, 30 languages incl. Korean) is likewise downloaded on first use from `openbmb/VoxCPM2` into `model/voxcpm/VoxCPM2`; it is loaded with `load_denoiser=False` (the denoiser comes from ModelScope) and `optimize=False` (torch.compile needs triton). spaCy language models other than `en_core_web_sm` are downloaded once (wheel extracted) into `model/spacy/` by `app/abus_nlp_spacy.py` and loaded by path — never pip-install anything into the env at runtime, because the launchers' exact `uv sync` removes every package not in `uv.lock` on each start (this used to re-download the 400MB `*_lg` models every launch). VoxCPM2's training/demo-only deps (`funasr`, `argbind`, `spaces`, and its `datasets<4` cap) are neutralized in `override-dependencies` — keep them there or datasets gets downgraded app-wide.
 
 The vendored `cosyvoice/` directory tracks upstream `FunAudioLLM/CosyVoice` main (re-vendored 2026-07, commit 074ca6d). When updating it, re-copy from upstream wholesale — there are no local patches — and keep `third_party/Matcha-TTS` at the upstream submodule pin (it is byte-identical).
 

@@ -3,11 +3,11 @@
     description: 强大的AI驱动Web应用程序，用于YouTube视频处理、语音识别、翻译和多语言支持的文本到语音转换
     keywords: AI语音转换, YouTube翻译, 字幕生成, 语音转文本, 文本转语音, 语音克隆, 多语言翻译, ElevenLabs替代品
     author: ABUS
-    version: 4.1.1
+    version: 4.2.0
     last-updated: 2026-12-09
     product-type: AI多媒体处理软件
     platforms: Windows
-    technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, kokoro, uv
+    technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, VoxCPM2, kokoro, uv
     license: LGPL
 -->
 
@@ -75,7 +75,7 @@ Voice-Pro
 Voice-Pro是一款革新多媒体内容制作的先进网页应用。它将YouTube视频下载、音频分离、语音识别、翻译和文本转语音(TTS)集成到一个强大的工具中，为创作者、研究人员和多语言专家提供理想的解决方案。
 
 - 🔊 顶级语音识别: **Whisper**, **Faster-Whisper**, **Whisper-Timestamped**
-- 🎤 零样本语音克隆: **F5-TTS**, **E2-TTS**, **CosyVoice**（包括 **Fun-CosyVoice3** — 支持韩语及另外8种语言）
+- 🎤 零样本语音克隆: **F5-TTS**, **E2-TTS**, **CosyVoice**（包括 **Fun-CosyVoice3** — 支持韩语及另外8种语言）、**VoxCPM2**（支持包括韩语在内的 30 种语言，并可仅凭文字描述生成声音的 Voice Design）
 - 📢 多语言文本转语音: **Edge-TTS**, **kokoro**（可选 **Azure TTS**，使用您自己的密钥 — 参见下方"Azure服务"章节）
 - 🎥 YouTube处理与音频提取: **yt-dlp**
 - 🌍 超过100种语言的即时翻译: **Deep-Translator**（可选 **Azure Translator**，使用您自己的密钥）
@@ -95,6 +95,20 @@ Voice-Pro是一款革新多媒体内容制作的先进网页应用。它将YouTu
 ## 📰 新闻与历史
 
 <details open>
+<summary>version 4.2.0</summary>
+
+- 🎤 新增 TTS 引擎 **VoxCPM2**（OpenBMB，Apache-2.0）：支持包括韩语在内的 30 种语言的零样本声音克隆，输出 48kHz。可在配音工作室和语音生成中使用，提供三种模式：**Clone**、**Clone + Transcript**（最接近参考声音）和 **Voice Design**（用文字描述声音，无需参考音频）。模型（约 5GB）在首次使用时下载。
+- ⚡ 所有 TTS 引擎的配音速度都大幅提升：每行字幕现在在内存中处理，ffmpeg 只在生成最终文件时运行一次，而不是每行运行多次。在安全软件拖慢程序启动的电脑上效果最明显，此前这类电脑上的 Edge-TTS 配音变得非常慢。
+- 🔁 Edge-TTS：服务中断的行会自动重试。仍然失败的行会带警告跳过，而不会中止整个配音；只有在服务本身不可用时，才会显示明确的提示并停止。
+- 🛠️ 修复：在韩文 Windows 上，Demucs 人声分离不再在结束时因 `cp949`“codec can't decode”错误而失败。
+- 📦 spaCy 语言模型（如 `en_core_web_lg`、`ko_core_news_lg`，每个数百 MB）现在只下载一次到 `model/spacy`，不再每次启动都重新下载。
+- 🎙️ CosyVoice 将长行分段合成时会保留整句（此前只保留最后一段），kokoro 在各行之间复用其管线。
+- ⬆️ F5-TTS 更新至 **1.2.0**，Azure Speech SDK 更新至 **1.53.1**。
+- ⬆️ 升级：`git pull` 后运行 **start.bat** 或 **update.bat**（Mac/Linux 为 `.sh`）。新的软件包会自动安装。
+
+</details>
+
+<details>
 <summary>version 4.1.1</summary>
 
 - 🛠️ 修复：`start.bat` 不再因“installer_files is not writable by the current user”这个错误的提示而停止（v4.1.0 引入的问题）。
@@ -280,7 +294,7 @@ Voice-Pro是一款革新多媒体内容制作的先进网页应用。它将YouTu
 - **语音转文本:** **Whisper**, **Faster-Whisper**, **Whisper-Timestamped**
 - **文本转语音:** 
   - **Edge-TTS**: 100多种语言，400多种声音
-  - **E2-TTS**, **F5-TTS**, **CosyVoice**: 零样本克隆
+  - **E2-TTS**, **F5-TTS**, **CosyVoice**, **VoxCPM2**: 零样本克隆
   - **kokoro**: 在HuggingFace TTS竞技场中排名第2
 
 ### 3. 实时翻译
@@ -312,7 +326,7 @@ Voice-Pro是一款革新多媒体内容制作的先进网页应用。它将YouTu
 <p align="center"><img style="width: 90%; height: 90%" src="images/live_translation_bbc.jpg?raw=true" alt="实时语音识别和翻译网页界面"/></p>
 
 ### `语音生成`标签页
-- 选项：**Edge-TTS**、**F5-TTS**、**CosyVoice**、**kokoro**
+- 选项：**Edge-TTS**、**F5-TTS**、**CosyVoice**、**VoxCPM2**、**kokoro**
 - 使用名人声音制作播客和多语言支持
 <p align="center"><img style="width: 90%; height: 90%" src="images/tts_f5_multi.jpg?raw=true" alt="使用语音克隆技术制作播客的网页界面"/></p>
 
@@ -616,6 +630,7 @@ ABUS客户服务
 ## 🙏 鸣谢
 * Demucs: <https://github.com/facebookresearch/demucs>
 * yt-dlp: <https://github.com/yt-dlp/yt-dlp>
+* Deno: <https://github.com/denoland/deno>
 * gradio: <https://github.com/gradio-app/gradio>
 * edge-TTS: <https://github.com/rany2/edge-tts>
 * F5-TTS: <https://github.com/SWivid/F5-TTS.git>
@@ -623,9 +638,12 @@ ABUS客户服务
 * faster-whisper: <https://github.com/SYSTRAN/faster-whisper>
 * whisper-timestamped: <https://github.com/linto-ai/whisper-timestamped>
 * CosyVoice: <https://github.com/FunAudioLLM/CosyVoice>
+* Matcha-TTS: <https://github.com/shivammehta25/Matcha-TTS>
+* VoxCPM: <https://github.com/OpenBMB/VoxCPM>
 * kokoro: <https://github.com/hexgrad/kokoro>
 * Deep-Translator: <https://github.com/nidhaloff/deep-translator>
 * spaCy: <https://github.com/explosion/spaCy>
+* uv: <https://github.com/astral-sh/uv>
 
 ## ©️ 版权信息
   <img src="images/ABUS-logo.jpg" width="100" height="100"> by [ABUS](https://www.wctokyoseoul.com)   

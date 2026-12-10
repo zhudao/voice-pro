@@ -3,11 +3,11 @@
     description: YouTubeビデオ処理、音声認識、翻訳、多言語サポートテキスト音声変換のための強力なAIベースWebアプリケーション
     keywords: AI音声変換, YouTube翻訳, 字幕生成, 音声テキスト変換, テキスト音声変換, 音声クローン, 多言語翻訳, ElevenLabs代替
     author: ABUS
-    version: 4.1.1
+    version: 4.2.0
     last-updated: 2026-12-09
     product-type: AIマルチメディア処理ソフトウェア
     platforms: Windows
-    technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, kokoro, uv
+    technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, VoxCPM2, kokoro, uv
     license: LGPL
 -->
 
@@ -76,7 +76,7 @@ Voice-Pro
 Voice-Proは、マルチメディアコンテンツ制作に革新をもたらす最先端のウェブアプリです。YouTube動画のダウンロード、音声分離、音声認識、翻訳、テキストから音声への変換（TTS）を1つの強力なツールに統合し、クリエイター、研究者、多言語専門家にとって理想的なソリューションを提供します。
 
 - 🔊 トップレベルの音声認識: **Whisper**, **Faster-Whisper**, **Whisper-Timestamped**
-- 🎤 ゼロショット音声クローニング: **F5-TTS**, **E2-TTS**, **CosyVoice** (**Fun-CosyVoice3** を含む — 韓国語ほか8言語に対応)
+- 🎤 ゼロショット音声クローニング: **F5-TTS**, **E2-TTS**, **CosyVoice** (**Fun-CosyVoice3** を含む — 韓国語ほか8言語に対応), **VoxCPM2** (韓国語を含む30言語、テキストの説明だけで声を作るVoice Designに対応)
 - 📢 多言語テキスト読み上げ: **Edge-TTS**, **kokoro** (独自のキーで **Azure TTS** も利用可能 — 下記の「Azureサービス」セクションを参照)
 - 🎥 YouTube処理およびオーディオ抽出: **yt-dlp**
 - 🌍 100以上の言語に対応した即時翻訳: **Deep-Translator** (独自のキーで **Azure Translator** も利用可能)
@@ -96,6 +96,20 @@ Voice-Proは、マルチメディアコンテンツ制作に革新をもたら�
 ## 📰 ニュースと履歴
 
 <details open>
+<summary>version 4.2.0</summary>
+
+- 🎤 新しいTTSエンジン **VoxCPM2**（OpenBMB、Apache-2.0）：韓国語を含む30言語のゼロショット音声クローン、48kHz出力。ダビングスタジオと音声生成タブで使用でき、**Clone**、**Clone + Transcript**（参照音声に最も近い）、**Voice Design**（参照音声なしで声を言葉で説明）の3つのモードに対応しています。モデル（約5GB）は初回使用時にダウンロードされます。
+- ⚡ すべてのTTSエンジンでダビングが大幅に高速化しました。字幕1行ごとにffmpegを何度も実行していた処理をメモリ上で行うようにし、ffmpegは最終ファイルの作成時に1回だけ実行します。セキュリティソフトによってプログラムの起動が遅いPCで最も効果が大きく、こうしたPCでEdge-TTSのダビングが非常に遅くなっていた問題が解消されます。
+- 🔁 Edge-TTS：サービスが応答なしに切断した行は自動で再試行します。それでも失敗した行はダビング全体を止めずに警告付きでスキップし、サービス自体が停止している場合のみ、メッセージを表示して中断します。
+- 🛠️ 修正：韓国語版Windowsで、Demucsのボーカル分離が最後に `cp949` の「codec can't decode」エラーで失敗する問題を修正しました。
+- 📦 spaCyの言語モデル（例：`en_core_web_lg`、`ko_core_news_lg`、それぞれ数百MB）を起動のたびに再ダウンロードせず、`model/spacy` に一度だけダウンロードするようになりました。
+- 🎙️ CosyVoiceが長い行を複数に分けて合成した際に最後の部分しか残らなかった問題を修正し、文全体を保持するようになりました。kokoroは行ごとにパイプラインを作り直さなくなりました。
+- ⬆️ F5-TTSを **1.2.0**、Azure Speech SDKを **1.53.1** に更新しました。
+- ⬆️ アップデート：`git pull` の後、**start.bat** または **update.bat** を実行してください（Mac/Linuxは `.sh`）。新しいパッケージは自動でインストールされます。
+
+</details>
+
+<details>
 <summary>version 4.1.1</summary>
 
 - 🛠️ 修正：`start.bat` が「installer_files is not writable by the current user」という誤ったエラーで停止する問題を修正しました（v4.1.0で発生したバグ）。
@@ -282,7 +296,7 @@ Voice-Proは、マルチメディアコンテンツ制作に革新をもたら�
 - **音声からテキストへ:** **Whisper**, **Faster-Whisper**, **Whisper-Timestamped**
 - **テキストから音声へ:** 
   - **Edge-TTS**: 100以上の言語、400以上の声
-  - **E2-TTS**, **F5-TTS**, **CosyVoice**: ゼロショットクローニング
+  - **E2-TTS**, **F5-TTS**, **CosyVoice**, **VoxCPM2**: ゼロショットクローニング
   - **kokoro**: HuggingFace TTSアリーナで2位
 
 ### 3. リアルタイム翻訳
@@ -312,7 +326,7 @@ Voice-Proは、マルチメディアコンテンツ制作に革新をもたら�
 <p align="center"><img style="width: 90%; height: 90%" src="images/live_translation_bbc.jpg?raw=true" alt="リアルタイム音声認識および翻訳ウェブUI"/></p>
 
 ### `音声生成`タブ
-- オプション: **Edge-TTS**, **F5-TTS**, **CosyVoice**, **kokoro**
+- オプション: **Edge-TTS**, **F5-TTS**, **CosyVoice**, **VoxCPM2**, **kokoro**
 - 有名人声でのポッドキャストと多言語サポート
 <p align="center"><img style="width: 90%; height: 90%" src="images/tts_f5_multi.jpg?raw=true" alt="音声クローニング技術を活用したポッドキャスト制作ウェブUI"/></p>
 
@@ -616,6 +630,7 @@ ABUSカスタマーサービス
 ## 🙏 クレジット
 * Demucs: <https://github.com/facebookresearch/demucs>
 * yt-dlp: <https://github.com/yt-dlp/yt-dlp>
+* Deno: <https://github.com/denoland/deno>
 * gradio: <https://github.com/gradio-app/gradio>
 * edge-TTS: <https://github.com/rany2/edge-tts>
 * F5-TTS: <https://github.com/SWivid/F5-TTS.git>
@@ -623,9 +638,12 @@ ABUSカスタマーサービス
 * faster-whisper: <https://github.com/SYSTRAN/faster-whisper>
 * whisper-timestamped: <https://github.com/linto-ai/whisper-timestamped>
 * CosyVoice: <https://github.com/FunAudioLLM/CosyVoice>
+* Matcha-TTS: <https://github.com/shivammehta25/Matcha-TTS>
+* VoxCPM: <https://github.com/OpenBMB/VoxCPM>
 * kokoro: <https://github.com/hexgrad/kokoro>
 * Deep-Translator: <https://github.com/nidhaloff/deep-translator>
 * spaCy: <https://github.com/explosion/spaCy>
+* uv: <https://github.com/astral-sh/uv>
 
 ## ©️ 著作権情報
   <img src="images/ABUS-logo.jpg" width="100" height="100"> by [ABUS](https://www.wctokyoseoul.com)

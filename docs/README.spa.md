@@ -3,11 +3,11 @@
     description: Potente aplicación web impulsada por IA para procesamiento de videos de YouTube, reconocimiento de voz, traducción y texto a voz con soporte multilingüe
     keywords: Conversión de voz con IA, traducción de YouTube, generación de subtítulos, voz a texto, texto a voz, clonación de voz, traducción multilingüe, Alternativa de ElevenLabs
     author: ABUS
-    version: 4.1.1
+    version: 4.2.0
     last-updated: 2026-12-09
     product-type: Software de procesamiento multimedia con IA
     platforms: Windows
-    technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, kokoro, uv
+    technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, VoxCPM2, kokoro, uv
     license: LGPL
 -->
 
@@ -76,7 +76,7 @@ Voice-Pro
 Voice-Pro es una aplicación web de vanguardia que transforma la creación de contenido multimedia. Integra la descarga de videos de YouTube, separación de voz, reconocimiento de voz, traducción y conversión de texto a voz (TTS) en una sola herramienta poderosa, ofreciendo una solución ideal para creadores, investigadores y profesionales multilingües.
 
 - 🔊 Reconocimiento de voz de primer nivel: **Whisper**, **Faster-Whisper**, **Whisper-Timestamped**
-- 🎤 Clonación de voz sin entrenamiento: **F5-TTS**, **E2-TTS**, **CosyVoice** (incluye **Fun-CosyVoice3**: coreano y 8 idiomas más)
+- 🎤 Clonación de voz sin entrenamiento: **F5-TTS**, **E2-TTS**, **CosyVoice** (incluye **Fun-CosyVoice3**: coreano y 8 idiomas más), **VoxCPM2** (30 idiomas, incluido el coreano, y Voice Design a partir de una descripción de texto)
 - 📢 Texto a voz multilingüe: **Edge-TTS**, **kokoro** (opcionalmente **Azure TTS** con tus propias claves; consulta la sección "Servicios de Azure" más abajo)
 - 🎥 Procesamiento de YouTube y extracción de audio: **yt-dlp**
 - 🌍 Traducción instantánea para más de 100 idiomas: **Deep-Translator** (opcionalmente **Azure Translator** con tus propias claves)
@@ -96,6 +96,20 @@ Como una alternativa sólida a **ElevenLabs**, Voice-Pro empodera a podcasters, 
 ## 📰 Noticias e Historia
 
 <details open>
+<summary>version 4.2.0</summary>
+
+- 🎤 Nuevo motor de TTS **VoxCPM2** (OpenBMB, Apache-2.0): clonación de voz zero-shot en 30 idiomas, incluido el coreano, con salida a 48 kHz. Disponible en Dubbing Studio y en Generación de voz, con tres modos: **Clone**, **Clone + Transcript** (el más parecido a la voz de referencia) y **Voice Design** (describe una voz con palabras, sin audio de referencia). El modelo (~5 GB) se descarga en el primer uso.
+- ⚡ El doblaje es mucho más rápido con todos los motores de TTS: cada línea de subtítulo se procesa ahora en memoria, y ffmpeg se ejecuta una sola vez para el archivo final en lugar de varias veces por línea. La diferencia es mayor en PC donde el software de seguridad ralentiza el inicio de programas, en los que el doblaje con Edge-TTS se había vuelto muy lento.
+- 🔁 Edge-TTS: las líneas que el servicio corta se reintentan automáticamente. Una línea que sigue fallando se omite con un aviso en lugar de detener todo el doblaje; el doblaje solo se detiene, con un mensaje claro, si el servicio está caído.
+- 🛠️ Corregido: la separación de voz de Demucs ya no falla al final con el error `cp949` "codec can't decode" en Windows en coreano.
+- 📦 Los modelos de idioma de spaCy (p. ej. `en_core_web_lg`, `ko_core_news_lg`, varios cientos de MB cada uno) ahora se descargan una sola vez en `model/spacy` en lugar de en cada inicio.
+- 🎙️ CosyVoice conserva la frase completa al sintetizar una línea larga en varias partes (antes solo se conservaba la última parte), y kokoro reutiliza su pipeline entre líneas.
+- ⬆️ F5-TTS actualizado a **1.2.0** y Azure Speech SDK a **1.53.1**.
+- ⬆️ Actualización: `git pull` y luego ejecute **start.bat** o **update.bat** (`.sh` en Mac/Linux). Los paquetes nuevos se instalan automáticamente.
+
+</details>
+
+<details>
 <summary>version 4.1.1</summary>
 
 - 🛠️ Corregido: `start.bat` ya no se detiene con el error falso "installer_files is not writable by the current user" (un error introducido en la v4.1.0).
@@ -281,7 +295,7 @@ Como una alternativa sólida a **ElevenLabs**, Voice-Pro empodera a podcasters, 
 - **Voz a texto:** **Whisper**, **Faster-Whisper**, **Whisper-Timestamped**
 - **Texto a voz:** 
   - **Edge-TTS**: Más de 100 idiomas, 400+ voces
-  - **E2-TTS**, **F5-TTS**, **CosyVoice**: Clonación sin entrenamiento previo
+  - **E2-TTS**, **F5-TTS**, **CosyVoice**, **VoxCPM2**: Clonación sin entrenamiento previo
   - **kokoro**: Clasificado #2 en la Arena TTS de HuggingFace
 
 ### 3. Traducción en tiempo real
@@ -312,7 +326,7 @@ Como una alternativa sólida a **ElevenLabs**, Voice-Pro empodera a podcasters, 
 <p align="center"><img style="width: 90%; height: 90%" src="images/live_translation_bbc.jpg?raw=true" alt="Interfaz Web para Reconocimiento de Voz y Traducción en Tiempo Real"/></p>
 
 ### Pestaña `Generación de Voz`
-- Opciones: **Edge-TTS**, **F5-TTS**, **CosyVoice**, **kokoro**
+- Opciones: **Edge-TTS**, **F5-TTS**, **CosyVoice**, **VoxCPM2**, **kokoro**
 - Podcasts con voces de celebridades y soporte multilingüe
 <p align="center"><img style="width: 90%; height: 90%" src="images/tts_f5_multi.jpg?raw=true" alt="Interfaz Web para Producción de Podcasts usando Tecnología de Clonación de Voz"/></p>
 
@@ -617,6 +631,7 @@ Servicio al Cliente de ABUS
 ## 🙏 Créditos
 * Demucs: <https://github.com/facebookresearch/demucs>
 * yt-dlp: <https://github.com/yt-dlp/yt-dlp>
+* Deno: <https://github.com/denoland/deno>
 * gradio: <https://github.com/gradio-app/gradio>
 * edge-TTS: <https://github.com/rany2/edge-tts>
 * F5-TTS: <https://github.com/SWivid/F5-TTS.git>
@@ -624,9 +639,12 @@ Servicio al Cliente de ABUS
 * faster-whisper: <https://github.com/SYSTRAN/faster-whisper>
 * whisper-timestamped: <https://github.com/linto-ai/whisper-timestamped>
 * CosyVoice: <https://github.com/FunAudioLLM/CosyVoice>
+* Matcha-TTS: <https://github.com/shivammehta25/Matcha-TTS>
+* VoxCPM: <https://github.com/OpenBMB/VoxCPM>
 * kokoro: <https://github.com/hexgrad/kokoro>
 * Deep-Translator: <https://github.com/nidhaloff/deep-translator>
 * spaCy: <https://github.com/explosion/spaCy>
+* uv: <https://github.com/astral-sh/uv>
 
 ## ©️ Derechos de Autor
   <img src="images/ABUS-logo.jpg" width="100" height="100"> por [ABUS](https://www.wctokyoseoul.com)
