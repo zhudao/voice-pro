@@ -3,8 +3,8 @@
     description: Leistungsstarke KI-gestützte Webanwendung für YouTube-Videoverarbeitung, Spracherkennung, Übersetzung und mehrsprachige Text-to-Speech-Funktion
     keywords: KI-Sprachkonvertierung, YouTube-Übersetzung, Untertitelgenerierung, Sprache-zu-Text, Text-zu-Speech, Sprachklonierung, mehrsprachige Übersetzung, ElevenLabs-Alternative
     author: ABUS
-    version: 4.2.1
-    last-updated: 2026-12-10
+    version: 4.2.2
+    last-updated: 2026-12-29
     product-type: KI-Multimedia-Verarbeitungssoftware
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, VoxCPM2, kokoro, uv
@@ -85,7 +85,6 @@ Voice-Pro ist eine hochmoderne Web-App, die die Erstellung von Multimedia-Inhalt
 Als starke Alternative zu **ElevenLabs** bietet Voice-Pro Podcastern, Entwicklern und Kreativen fortschrittliche Sprachlösungen.
 
 ## ⚠️ Bitte beachten
-- Aufgrund der [WeConnect](https://www.wctokyoseoul.com)-Entwicklungsarbeit sind Voice-Pro-Entwicklung und Updates vorerst nicht möglich.
 - Wir haben den gesamten Voice-Pro-Code als Open Source veröffentlicht und vollständig kostenlos gemacht. Voice-Pro kann jetzt von jedem frei verteilt und modifiziert werden.
 - Es funktioniert gut unter Windows mit NVIDIA GPU. Der Betrieb unter Mac und Linux wurde nicht überprüft.
 - Bitte hinterlassen Sie Ihre Anfragen auf den [![GitHub Issues](https://img.shields.io/github/issues/abus-aikorea/voice-pro)](https://github.com/abus-aikorea/voice-pro/issues)- oder [![GitHub Discussions](https://img.shields.io/github/discussions/abus-aikorea/voice-pro)](https://github.com/abus-aikorea/voice-pro/discussions)-Seiten.
@@ -96,6 +95,14 @@ Als starke Alternative zu **ElevenLabs** bietet Voice-Pro Podcastern, Entwickler
 ## 📰 Neuigkeiten & Verlauf
 
 <details open>
+<summary>version 4.2.2</summary>
+
+- 🔒 Sicherheit: Dateinamen und Videotitel werden beim Ausführen von FFmpeg und Demucs nicht mehr über die System-Shell übergeben. Bisher konnte unter Mac/Linux ein entsprechend präparierter Titel (z. B. eines YouTube-Videos) einen Befehl auf Ihrem Computer ausführen. Das Update wird allen empfohlen.
+- ⬆️ Aktualisieren: `git pull`, dann **start.bat** oder **update.bat** ausführen (`.sh` unter Mac/Linux).
+
+</details>
+
+<details>
 <summary>version 4.2.1</summary>
 
 - 🎤 VoxCPM2 zeigt nur die Eingaben, die der gewählte Modus nutzt (Sprachgenerierung und Dubbing Studio):
@@ -167,19 +174,8 @@ Als starke Alternative zu **ElevenLabs** bietet Voice-Pro Podcastern, Entwickler
 <details>
 <summary>version 3.2</summary>
 
-- Wir haben uns in den letzten Monaten auf die Entwicklung von [WeConnect](https://www.wctokyoseoul.com) konzentriert und konnten Voice-Pro überhaupt nicht verwalten. 
 - Wir haben beschlossen, den gesamten Voice-Pro-Code zu öffnen.
 - Voice-Pro ist vollständig kostenlos und unterstützt Windows, Mac, Linux.
-- [WeConnect](https://www.wctokyoseoul.com) ist eine Anwendung für den globalen Kulturaustausch.
-- Verbinden Sie sich mit Menschen aus aller Welt für bedeutungsvolle Kulturaustausche, Sprachenlernen und internationale Freundschaften.
-
-<p align="center">
-    <img src="images/Hotpot 0.png?raw=true" alt="ScreenShot 0" width="18%"/>
-    <img src="images/Hotpot 1.png?raw=true" alt="ScreenShot 1" width="18%"/>
-    <img src="images/Hotpot 2.png?raw=true" alt="ScreenShot 2" width="18%"/>
-    <img src="images/Hotpot 3.png?raw=true" alt="ScreenShot 3" width="18%"/>
-    <img src="images/Hotpot 4.png?raw=true" alt="ScreenShot 4" width="18%"/>
-</p>
 
 </details>
 
@@ -560,7 +556,6 @@ Standardmäßig verwendet Voice-Pro **kostenlose** Dienste: Deep-Translator (der
 
 ## 🚨 Hinweis
 - Der gesamte Voice-Pro-Code wurde als Open Source veröffentlicht. Er kann jetzt vollständig kostenlos verwendet werden.
-- [WeConnect](https://www.wctokyoseoul.com) ist eine Kommunikationsplattform für den globalen Kulturaustausch.
 
 
 <br />
@@ -631,7 +626,6 @@ ABUS Kundenservice
 
 ## 📬 Kontakt
 - Email: <abus.aikorea@gmail.com>
-- Homepage (Korean): <https://www.wctokyoseoul.com>
 
 
 
@@ -654,4 +648,4 @@ ABUS Kundenservice
 * uv: <https://github.com/astral-sh/uv>
 
 ## ©️ Urheberrecht
-  <img src="images/ABUS-logo.jpg" width="100" height="100"> by [ABUS](https://www.wctokyoseoul.com)
+  <img src="images/ABUS-logo.jpg" width="100" height="100"> by ABUS

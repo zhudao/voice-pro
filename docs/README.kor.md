@@ -3,8 +3,8 @@
     description: 유튜브 비디오 처리, 음성 인식, 번역, 다국어 지원 텍스트 음성 변환을 위한 강력한 AI 기반 웹 애플리케이션
     keywords: AI 음성 변환, 유튜브 번역, 자막 생성, 음성 텍스트 변환, 텍스트 음성 변환, 음성 복제, 다국어 번역, ElevenLabs 대체
     author: ABUS
-    version: 4.2.1
-    last-updated: 2026-12-10
+    version: 4.2.2
+    last-updated: 2026-12-29
     product-type: AI 멀티미디어 처리 소프트웨어
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, VoxCPM2, kokoro, uv
@@ -87,7 +87,6 @@ Voice-Pro는 멀티미디어 콘텐츠 제작을 혁신하는 최첨단 웹 앱�
 
 
 ## ⚠️ 주의 사항
-- [WeConnect](https://www.wctokyoseoul.com) 개발 작업으로 인해 Voice-Pro의 개발 및 업데이트는 당분간 불가능합니다.
 - 우리는 Voice-Pro의 모든 코드를 공개하였고 완전 무료로 변경하였습니다. Voice-Pro는 이제 누구나 자유롭게 배포 및 변형이 가능합니다.
 - NVIDIA GPU를 갖춘 Windows 환경에서 잘 작동합니다. Mac, Linux 에서의 동작은 확인하지 못했습니다.
 - 요청사항은 [![GitHub Issues](https://img.shields.io/github/issues/abus-aikorea/voice-pro)](https://github.com/abus-aikorea/voice-pro/issues) 혹은 [![GitHub Discussions](https://img.shields.io/github/discussions/abus-aikorea/voice-pro)](https://github.com/abus-aikorea/voice-pro/discussions) 페이지에 남겨주세요.
@@ -98,6 +97,14 @@ Voice-Pro는 멀티미디어 콘텐츠 제작을 혁신하는 최첨단 웹 앱�
 ## 📰 뉴스 및 히스토리
 
 <details open>
+<summary>version 4.2.2</summary>
+
+- 🔒 보안: FFmpeg과 Demucs를 실행할 때 파일 이름과 영상 제목이 더 이상 시스템 셸을 거치지 않습니다. 전에는 Mac/Linux에서 악의적으로 만든 제목(예: YouTube 영상 제목)으로 컴퓨터에서 명령이 실행될 수 있었습니다. 모든 사용자에게 업데이트를 권장합니다.
+- ⬆️ 업데이트: `git pull` 후 **start.bat** 또는 **update.bat**을 실행하세요 (Mac/Linux는 `.sh`).
+
+</details>
+
+<details>
 <summary>version 4.2.1</summary>
 
 - 🎤 VoxCPM2가 선택한 모드에서 쓰는 입력칸만 보여줍니다 (음성 생성 탭과 더빙 스튜디오):
@@ -169,18 +176,8 @@ Voice-Pro는 멀티미디어 콘텐츠 제작을 혁신하는 최첨단 웹 앱�
 <details>
 <summary>version 3.2</summary>
 
-- 우리는 지난 몇달간 [WeConnect](https://www.wctokyoseoul.com) 개발에 집중하느라 Voice-Pro를 전혀 관리하지 못했습니다. 
-- 앞으로도 이같은 상황이 당분간 계속될 것 같기 때문에, Voice-Pro의 모든 코드를 공개하기로 결정하였습니다.
-- [WeConnect](https://www.wctokyoseoul.com) 는 글로벌 문화 교류를 위한 애플리케이션입니다.
-- 전 세계 각지의 사람들과 연결하여 의미 있는 문화 교류, 언어 학습, 국제적 우정을 쌓을 수 있도록 합니다.
-
-<p align="center">
-    <img src="images/Hotpot 0.png?raw=true" alt="ScreenShot 0" width="18%"/>
-    <img src="images/Hotpot 1.png?raw=true" alt="ScreenShot 1" width="18%"/>
-    <img src="images/Hotpot 2.png?raw=true" alt="ScreenShot 2" width="18%"/>
-    <img src="images/Hotpot 3.png?raw=true" alt="ScreenShot 3" width="18%"/>
-    <img src="images/Hotpot 4.png?raw=true" alt="ScreenShot 4" width="18%"/>
-</p>
+- Voice-Pro의 모든 코드를 공개하기로 결정하였습니다.
+- Voice-Pro는 완전 무료이며 Windows, Mac, Linux를 지원합니다.
 
 </details>
 
@@ -564,7 +561,6 @@ git clone https://github.com/abus-aikorea/voice-pro.git
 
 ## 🚨 공지
 - Voice-Pro의 모든 코드를 공개하였습니다. 완전 무료로 사용가능합니다.
-- [WeConnect](https://www.wctokyoseoul.com)는 글로벌 문화 교류를 위한 커뮤니케이션 플랫폼입니다. 
 
 
 
@@ -637,7 +633,6 @@ ABUS 고객 서비스
 
 ## 📬 연락처
 - Email: <abus.aikorea@gmail.com>
-- Homepage (Korean): <https://www.wctokyoseoul.com>
 
 
 
@@ -660,5 +655,5 @@ ABUS 고객 서비스
 * uv: <https://github.com/astral-sh/uv>
 
 ## ©️ 저작권 정보
-  <img src="images/ABUS-logo.jpg" width="100" height="100"> by [ABUS](https://www.wctokyoseoul.com)
+  <img src="images/ABUS-logo.jpg" width="100" height="100"> by ABUS
 
